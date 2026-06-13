@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pentru Bia 🌙</title>
+
+<style>
+
+#app{
+    width:100%;
+    display:none;
+	
+    justify-content:center;
+	align-items:center;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url("pisicute.jpg");
+    background-size:cover;
+    background-position:center;
+
+    font-family:monospace;
+}
+
+.card{
+    width:90%;
+    max-width:300px;
+
+    background:rgba(0,0,0,0.75);
+    color:white;
+
+    padding:25px;
+    border-radius:25px;
+
+    box-sizing:border-box;
+    backdrop-filter: blur(8px);
+
+    transition: all 0.6s ease;
+}
+
+button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:15px;
+
+    font-size:16px;
+    cursor:pointer;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div id="app" style="display:none;">
+    
+<div class="card">
+
+<div id="loadingText"></div>
+
+<div id="result" style="display:none">
+
+<h2>✓ Bia detectată</h2>
+
+<p>
+Ești obosită.<br>
+Ai învățat foaaartee mult.<br>
+Ai nevoie de somn.
+</p>
+
+<p>
+🌙 Noapte bună<br>
+🫂 Ai grijă de tine<br>
+☕ Mai puțină panică<br>
+😴 Mai mult somn
+</p>
+
+<button onclick="acceptaTratament()">
+Accept tratamentul
+</button>
+
+</div>
+
+<script>
+
+const parola = prompt("🐱 Introdu parola:");
+
+if(parola === "pisicuta"){
+
+    document.getElementById("app")
+            .style.display = "flex";
+
+}
+else{
+
+    document.body.innerHTML = `
+        <h2>❌ Acces refuzat</h2>
+
+        <p>
+        Această aplicație este destinată
+        exclusiv unei anumite persoane.
+        </p>
+    `;
+
+}
+
+const loadingDiv =
+document.getElementById("loadingText");
+
+const mesaje = [
+    "Loading...",
+    "Loading...",
+    "Loading...",
+    "",
+    "Verificare sistem...",
+    "Identificare utilizator...",
+    "",
+    "Utilizator găsit.",
+    ""
+];
+
+function sleep(ms){
+    return new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
+}
+
+async function typeLine(text){
+
+    const line =
+    document.createElement("div");
+
+    loadingDiv.appendChild(line);
+
+    for(let i = 0; i < text.length; i++){
+
+        line.textContent += text[i];
+
+        await sleep(40);
+
+    }
+
+    await sleep(400);
+}
+
+async function startAnimation(){
+
+    for(const mesaj of mesaje){
+
+        await typeLine(mesaj);
+
+    }
+
+    await sleep(500);
+
+    loadingDiv.style.display = "none";
+
+	document.querySelector(".card")
+        .style.maxWidth = "450px";
+    
+	document.getElementById("result")
+            .style.display = "block";
+}
+
+startAnimation();
+
+function acceptaTratament(){
+
+    document.getElementById("result").innerHTML = `
+
+    <h2>Diagnostic final ❤️</h2>
+
+    <p>
+    Ai supraviețuit încă unei zile de sesiune.
+    </p>
+
+    <p>
+    Chiar dacă uneori nu crezi asta,
+    te descurci mai bine decât crezi.
+    </p>
+
+    <p>
+    🌙 Somnic usoooor, Bia !! 🌙
+    </p>
+
+    `;
+
+}
+
+</script>
+	
+</div>
+</div>
+
+</body>
+</html>
